@@ -1,13 +1,14 @@
--- FlywithLua script for mapping a key in X-Plane to be sent over the network (e.g., to a virtual machine)
 local socket = require("socket")
 
--- IP address of the virtual/remote machine
+-- IP address of the virtual machine
 local listener_ip = "192.168.64.2"
 
 local listener_port = 27900
 
--- Key that will be sent
-local key_name = "n"
+-- Key that will be sent to virtual machine
+local key1_name = "n"
+local key2_name = "m"
+local key3_name = "k"
 
 -- Global TCP client socket variable
 local client = nil
@@ -60,24 +61,41 @@ local function send_command(command)
     end
 end
 
-function send_key_press()
+-- Key press/release functions
+function send_key_press(key_name)
     send_command("hold_" .. key_name)
 end
 
-function send_key_release()
+function send_key_release(key_name)
     send_command("release_" .. key_name)
 end
 
 -- Create command to trigger on key press/release in X-Plane
 create_command(
-    "FlyWithLua/xpkeysender/send_key",
-    "Send key press to VM",
-    "send_key_press()",   -- on key press
-    "",                   -- do nothing while holding the key in X-Plane
-    "send_key_release()"  -- on key release
+    "FlyWithLua/xpkeysender/send_key1",
+    "Send key press 1 to VM",
+    "send_key_press('" .. key1_name .. "')",   -- on key press
+    "",                                       -- do nothing while holding the key in X-Plane
+    "send_key_release('" .. key1_name .. "')"  -- on key release
 )
 
--- Optional: try reconnecting every 5 seconds if disconnected
+create_command(
+    "FlyWithLua/xpkeysender/send_key2",
+    "Send key press 2 to VM",
+    "send_key_press('" .. key2_name .. "')",   -- on key press
+    "",                                       -- do nothing while holding the key in X-Plane
+    "send_key_release('" .. key2_name .. "')"  -- on key release
+)
+
+create_command(
+    "FlyWithLua/xpkeysender/send_key3",
+    "Send key press 3 to VM",
+    "send_key_press('" .. key3_name .. "')",   -- on key press
+    "",                                       -- do nothing while holding the key in X-Plane
+    "send_key_release('" .. key3_name .. "')"  -- on key release
+)
+
+-- Try reconnecting every 5 seconds if disconnected
 local last_connect_attempt = 0
 do_every_frame("try_reconnect()")
 

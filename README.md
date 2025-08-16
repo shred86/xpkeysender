@@ -14,12 +14,12 @@ This plugin enables mapping keys in X-Plane 12 to be sent to a virtual or remote
 #### Virtual Machine (Windows)
 - Follow installation instructions for [SayIntentionsForMac](https://github.com/paulfisher53/SayIntentionsForMac) except set `Network Mode` to `Shared Network` (default).
 - Modify `run.bat` and update the IP address `10.0.0.2` to the IP address of your host (macOS) machine.
-- Setup [SayIntentions](https://www.sayintentions.ai) to use the keyboard key specified in xpkeysender.lua for push-to-talk (PTT). The default key used is `n`.
+- Setup [SayIntentions](https://www.sayintentions.ai) to use the keyboard key specified in `xpkeysender.lua` for push-to-talk (PTT). The default key used is `n`, `m`, and `k` for key 1, key 2 and key 3 in the `xpkeysender.lua` plugin.
 - Install [Python](https://www.python.org).
 - Install the Python package pynput by using `pip install pynput` from Windows Powershell.
 
 #### X-Plane
-- Map a keyboard or controller binding to `FlyWithLua/xpkeysender/send_key1`, `FlyWithLua/xpkeysender/send_key2`, and `FlyWithLua/xpkeysender/send_key3`. By default, these will send 
+- Map a keyboard or controller binding to `FlyWithLua/xpkeysender/send_key1`, `FlyWithLua/xpkeysender/send_key2`, and `FlyWithLua/xpkeysender/send_key3`. By default, these will send the keys `n`, `m`, and `k` respectively.
 
 ## Using
 

@@ -9,12 +9,11 @@ This plugin enables mapping keys in X-Plane 12 to be sent to a virtual or remote
 
 #### Virtual Machine (Windows)
 * Follow installation instructions for [SayIntentionsForMac](https://github.com/paulfisher53/SayIntentionsForMac).
-* Obtain your Windows VM IP address by using Command Prompt or Powershell and use `ipconfig`.
 * Shut down the VM and configure port forwarding by opening `Settings` for the Windows VM in UTM, go to `Network > Port Forward`, and click `New`. Configure the port forwarding as follows and click `Save`:
     * Protocol: `TCP`
-    * Guest Address: `IP address of your VM (e.g., 10.0.2.15)`
+    * Guest Address: `Blank`
     * Guest Port: `27900`
-    * Host Address: `127.0.0.1`
+    * Host Address: `Blank`
     * Host Port: `27900`
 * Setup [SayIntentions](https://www.sayintentions.ai) to use the keyboard key specified in `xpkeysender.lua` for push-to-talk (PTT). The default key used is `n`, `m`, and `k` for key 1, key 2 and key 3 in the `xpkeysender.lua` plugin.
 * Install [Python](https://www.python.org).

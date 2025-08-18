@@ -3,23 +3,25 @@ This plugin enables mapping keys in X-Plane 12 to be sent to a virtual or remote
 
 ## Setup
 
-#### General
-- Obtain the IP address for your host and virtual machine.
-
 #### Host (macOS)
-- Install [FlyWithLua](https://forums.x-plane.org/files/file/82888-flywithlua-ng-next-generation-plus-edition-for-x-plane-12-win-lin-mac/) for X-Plane 12.
-- Move `xpkeysender.lua` to the `X-Plane 12/Resources/plugins/FlyWithLua/Scripts` folder.
-- Open `xpkeysender.lua` and update `local listener_ip = "192.168.64.2"` to the IP address of your virtual machine (Windows).
+* Install [FlyWithLua](https://forums.x-plane.org/files/file/82888-flywithlua-ng-next-generation-plus-edition-for-x-plane-12-win-lin-mac/) for X-Plane 12.
+* Move `xpkeysender.lua` to the `X-Plane 12/Resources/plugins/FlyWithLua/Scripts` folder.
 
 #### Virtual Machine (Windows)
-- Follow installation instructions for [SayIntentionsForMac](https://github.com/paulfisher53/SayIntentionsForMac) except set `Network Mode` to `Shared Network` (default).
-- Modify `run.bat` and update the IP address `10.0.0.2` to the IP address of your host (macOS) machine.
-- Setup [SayIntentions](https://www.sayintentions.ai) to use the keyboard key specified in `xpkeysender.lua` for push-to-talk (PTT). The default key used is `n`, `m`, and `k` for key 1, key 2 and key 3 in the `xpkeysender.lua` plugin.
-- Install [Python](https://www.python.org).
-- Install the Python package pynput by using `pip install pynput` from Windows Powershell.
+* Follow installation instructions for [SayIntentionsForMac](https://github.com/paulfisher53/SayIntentionsForMac).
+* Obtain your Windows VM IP address by using Command Prompt or Powershell and use `ipconfig`.
+* Shut down the VM and configure port forwarding by opening `Settings` for the Windows VM in UTM, go to `Network > Port Forward`, and click `New`. Configure the port forwarding as follows and click `Save`:
+    * Protocol: `TCP`
+    * Guest Address: `IP address of your VM (e.g., 10.0.2.15)`
+    * Guest Port: `27900`
+    * Host Address: `127.0.0.1`
+    * Host Port: `27900`
+* Setup [SayIntentions](https://www.sayintentions.ai) to use the keyboard key specified in `xpkeysender.lua` for push-to-talk (PTT). The default key used is `n`, `m`, and `k` for key 1, key 2 and key 3 in the `xpkeysender.lua` plugin.
+* Install [Python](https://www.python.org).
+* Install the Python package pynput by using `pip install pynput` from Windows Powershell.
 
 #### X-Plane
-- Map a keyboard or controller binding to `FlyWithLua/xpkeysender/send_key1`, `FlyWithLua/xpkeysender/send_key2`, and `FlyWithLua/xpkeysender/send_key3`. By default, these will send the keys `n`, `m`, and `k` respectively.
+* Map a keyboard or controller binding to `FlyWithLua/xpkeysender/send_key1`, `FlyWithLua/xpkeysender/send_key2`, and `FlyWithLua/xpkeysender/send_key3`. By default, these will send the keys `n`, `m`, and `k` respectively.
 
 ## Using
 

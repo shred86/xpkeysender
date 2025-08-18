@@ -1,8 +1,6 @@
 local socket = require("socket")
 
--- IP address of the virtual machine
-local listener_ip = "192.168.64.2"
-
+local listener_ip = "127.0.0.1"
 local listener_port = 27900
 
 -- Key that will be sent to virtual machine
